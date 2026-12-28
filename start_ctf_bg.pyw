@@ -11,12 +11,9 @@ from pathlib import Path
 HERE = Path(__file__).parent
 script = HERE / "ctf_assistant.py"
 
-PYTHON312 = Path(r"C:\Users\lenovo\AppData\Local\Programs\Python\Python312")
-pythonw = PYTHON312 / "pythonw.exe"
+pythonw = Path(sys.executable).parent / "pythonw.exe"
 if not pythonw.exists():
-    pythonw = Path(sys.executable).parent / "pythonw.exe"
-if not pythonw.exists():
-    pythonw = sys.executable
+    pythonw = Path(sys.executable)
 
 subprocess.Popen(
     [str(pythonw), str(script)],
