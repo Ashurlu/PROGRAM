@@ -19,7 +19,14 @@ from pathlib import Path
 PORT = 7337
 LOG_FILE = Path(__file__).parent / "ctf_assistant.log"
 
-CLAUDE_EXE = Path(r"C:\Users\lenovo\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\claude-code\2.1.330\9424831ad51c\claude.exe")
+def _find_claude_exe() -> Path:
+    base = Path.home() / "AppData" / "Local" / "Claude-Data"
+    if base.exists():
+        for exe in base.rglob("claude.exe"):
+            return exe
+    return Path("claude")
+
+CLAUDE_EXE = _find_claude_exe()
 
 CTF_SYSTEM_PROMPT = """You are an expert CTF (Capture The Flag) security analyst.
 Help the user solve challenges on Hack The Box, TryHackMe, PicoCTF, and similar platforms.
