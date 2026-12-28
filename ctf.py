@@ -24,7 +24,14 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-CLAUDE_EXE = Path(r"C:\Users\lenovo\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\claude-code\2.1.330\9424831ad51c\claude.exe")
+def _find_claude_exe() -> Path:
+    base = Path.home() / "AppData" / "Local" / "Claude-Data"
+    if base.exists():
+        for exe in base.rglob("claude.exe"):
+            return exe
+    return Path("claude")
+
+CLAUDE_EXE = _find_claude_exe()
 HISTORY_FILE = Path(__file__).parent / ".ctf_history.json"
 
 SYSTEM = """You are an expert CTF security analyst helping solve Hack The Box, TryHackMe, PicoCTF challenges.
