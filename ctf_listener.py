@@ -48,7 +48,16 @@ from pynput import keyboard
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
 HERE         = Path(__file__).parent
-CLAUDE_EXE   = Path(r"C:\Users\lenovo\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\claude-code\2.1.330\9424831ad51c\claude.exe")
+
+def _find_claude_exe() -> Path:
+    """Auto-detect claude.exe from Claude Code installation."""
+    base = Path.home() / "AppData" / "Local" / "Claude-Data"
+    if base.exists():
+        for exe in base.rglob("claude.exe"):
+            return exe
+    return Path("claude")  # fallback: assume it's on PATH
+
+CLAUDE_EXE   = _find_claude_exe()
 HISTORY_FILE = HERE / ".ctf_history.json"
 LOG_FILE     = HERE / "ctf_listener.log"
 PID_FILE     = HERE / "ctf_listener.pid"
